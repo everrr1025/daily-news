@@ -22,9 +22,7 @@ dialog{padding:0;width:min(550px,92vw);border:0;border-radius:18px;background:#f
 dialog::backdrop{background:#0c232c8f}
 html.reading{overflow:hidden}
 .box{padding:22px 28px 30px;max-height:80vh;max-height:80dvh;overflow:auto;overscroll-behavior:contain}
-.bar{display:flex;align-items:center;justify-content:space-between;color:#9b4125;font-size:14px;font-weight:600}
-.close{font:26px/40px system-ui;width:40px;height:40px;padding:0;background:#efefe8;border-radius:50%;color:#254047}
-h3{margin:12px 0;font-size:23px}
+h3{margin:0 0 12px;font-size:23px}
 p{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:540px){body{padding:22px 16px 36px}time{font-size:12px}.weather{font-size:13px;gap:3px 10px;margin:12px 0 23px}.item{grid-template-columns:26px 1fr;padding:12px 0}.box{padding:16px 20px 24px}h2,h3{font-size:20px}}
 @media(max-width:350px){h1{font-size:24px}time{font-size:11px}}
@@ -65,22 +63,20 @@ p{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 <button class="item" aria-haspopup="dialog"><i>4</i><span>12月13日回顾｜黑豹3比1击败 NAVI，molodoy 拿下 Major MVP</span></button><template>新加坡 Major 决赛采用五局三胜制，FURIA 用四张地图就结束了比赛，以3比1战胜 NAVI。黑豹狙击手 molodoy 在决赛当天交出1.52的评分，并获评本届赛事最有价值选手。这个评分对应的是决赛当天的表现，与整届赛事的平均评分分开统计。</template>
 <button class="item" aria-haspopup="dialog"><i>5</i><span>12月11日回顾｜绿龙与黑豹打满三图，Dust2 加时分胜负</span></button><template>新加坡 Major 四分之一决赛，donk 所在的 Spirit 与 FURIA 打满三张地图。绿龙在 Ancient 以13比10拿下一图，却在 Dust2 的加时较量中以14比16惜败。决胜图 Mirage 上，黑豹以13比8胜出，总比分2比1淘汰绿龙，晋级四强。</template>
 </section></main>
-<dialog aria-labelledby="headline" aria-describedby="story"><div class="box"><div class="bar"><span id="category"></span><button class="close" aria-label="关闭详情" autofocus>×</button></div><h3 id="headline"></h3><p id="story"></p></div></dialog>
+<dialog aria-labelledby="headline" aria-describedby="story"><div class="box"><h3 id="headline"></h3><p id="story"></p></div></dialog>
 <script>
-const modal=document.querySelector('dialog'),closeBtn=modal.querySelector('.close');
+const modal=document.querySelector('dialog');
 let opener;
 document.querySelector('main').addEventListener('click',event=>{
  const button=event.target.closest('.item');
  if(!button)return;
  opener=button;
- document.querySelector('#category').textContent=button.closest('section').querySelector('h2').textContent;
  document.querySelector('#headline').textContent=button.querySelector('span').textContent;
  document.querySelector('#story').textContent=button.nextElementSibling.content.textContent;
  document.documentElement.classList.add('reading');
  modal.showModal();
  modal.querySelector('.box').scrollTop=0;
 });
-closeBtn.onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 modal.onclose=()=>{document.documentElement.classList.remove('reading');opener.focus({preventScroll:true})};
 </script></body></html>
