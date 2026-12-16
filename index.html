@@ -40,11 +40,11 @@ header .switch{display:flex;gap:clamp(12px,3vw,26px);flex-wrap:nowrap;margin:0}
 .switch button{font:700 clamp(23px,4vw,36px)/1.4 "Songti SC","Noto Serif SC",serif;color:#73807f;padding:0 0 4px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .18s,border-color .18s}
 .switch [aria-selected=true]{color:#16333c;border-color:#ae4e2d}
 #money header{display:none}
-@media(max-width:600px){body>header{flex-wrap:wrap;align-items:flex-start}body>header time{margin-left:auto}}
-@media(max-width:400px){body>header{gap:8px}body>header time{width:100%;text-align:right}body>header time br{display:none}body>header time br:after{content:" "} }
+body>header time{white-space:nowrap}
+@media(max-width:440px){body>header{gap:4px;flex-wrap:wrap}body>header time{margin-left:auto;font-size:clamp(11px,3.1vw,12px)}header .switch{gap:2.5vw}.switch button{font-size:5.55vw}}
 [hidden]{display:none!important}
 </style></head>
-<body><header><div role="tablist" aria-label="页面切换" class="switch"><button role="tab" id="tn" aria-selected="true" aria-controls="news">每日要闻</button><button role="tab" id="tf" aria-selected="false" aria-controls="money" tabindex="-1">财经看板</button></div><time datetime="2026-12-16">2026年12月16日　星期三<br> 农历冬月初八</time></header><div id="news" role="tabpanel" aria-labelledby="tn">
+<body><header><div role="tablist" aria-label="页面切换" class="switch"><button role="tab" id="tn" aria-selected="true" aria-controls="news">每日要闻</button><button role="tab" id="tf" aria-selected="false" aria-controls="money" tabindex="-1">财经看板</button></div><time datetime="2026-12-16">2026年12月16日<br>星期三 农历冬月初八</time></header><div id="news" role="tabpanel" aria-labelledby="tn">
 <div class="weather"><span><strong>长春</strong>　多云　-13～-4℃</span><span>湿度 62%</span><span>空气质量 轻度污染 · AQI 116</span></div>
 <main><section><h2>本地要闻</h2>
 <button class="item" aria-haspopup="dialog"><i>1</i><span>12月18日至23日净月潭暂停社会车辆入园，游客可正常购票</span></button><template>本周五到下周三，净月潭将进行大冬会滑雪项目测试赛联调。自驾游客可把车免费停在正门立体停车库、机械停车场或西门外停车场，入园后步行或乘观光车游览。线上、线下仍可购票，比赛赛道封闭，园内奔腾小马自驾车也暂停出租。</template>
@@ -142,5 +142,18 @@ if(next[0].quotes.length!==4)throw Error();data=next;draw();$('#status').textCon
 if(data){draw();$('#status').textContent='本地快照 · '+data[0].quotes[2].time.slice(0,10)}
 if(false){refresh();setInterval(refresh,3600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
 })();const tabs=document.querySelectorAll('[role=tab]');
-function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
+let start=null;
+document.addEventListener('touchstart',e=>{
+ const t=e.touches[0];
+ start=e.touches.length===1 && !document.querySelector('dialog[open]') && t.clientX>20 && t.clientX<innerWidth-20 && !getSelection().toString() ? [t.clientX,t.clientY] : null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{start=null});
+document.addEventListener('touchend',e=>{
+ const from=start;
+ start=null;
+ if(!from || e.touches.length || document.querySelector('dialog[open]') || getSelection().toString())return;
+ const t=e.changedTouches[0],dx=t.clientX-from[0],dy=t.clientY-from[1];
+ if(Math.abs(dx)>=55 && Math.abs(dx)>1.7*Math.abs(dy))show(dx<0?1:0);
+},{passive:true});
+function show(i){if(tabs[i].getAttribute('aria-selected')==='true')return;window.scrollTo(0,0);tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
 tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(1-i);tabs[1-i].focus()}}});</script></body></html>
