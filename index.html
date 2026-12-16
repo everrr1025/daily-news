@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 body{margin:0 auto;padding:36px 24px 60px;max-width:860px;background:#faf8f2;color:#172f37;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1,h2,h3{margin:0;font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4}
+h1,h2{margin:0;font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4}
 h1{font-size:clamp(29px,5vw,42px);letter-spacing:.04em}
 time{text-align:right;font-size:14px;color:#506269}
 .weather{display:flex;flex-wrap:wrap;gap:3px 18px;margin:14px 0 30px;font-size:15px;color:#41575c}
@@ -22,9 +22,9 @@ dialog{padding:0;width:min(550px,92vw);border:0;border-radius:18px;background:#f
 dialog::backdrop{background:#0c232c8f}
 html.reading{overflow:hidden}
 .box{padding:22px 28px 30px;max-height:80vh;max-height:80dvh;overflow:auto;overscroll-behavior:contain}
-h3{margin:0 0 12px;font-size:23px}
+h3{margin:0 0 12px;font:inherit;font-weight:700}
 p{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
-@media(max-width:540px){body{padding:22px 16px 36px}time{font-size:12px}.weather{font-size:13px;gap:3px 10px;margin:12px 0 23px}.item{grid-template-columns:26px 1fr;padding:12px 0}.box{padding:16px 20px 24px}h2,h3{font-size:20px}}
+@media(max-width:540px){body{padding:22px 16px 36px}time{font-size:12px}.weather{font-size:13px;gap:3px 10px;margin:12px 0 23px}.item{grid-template-columns:26px 1fr;padding:12px 0}.box{padding:16px 20px 24px}h2{font-size:20px}}
 @media(max-width:350px){h1{font-size:24px}time{font-size:11px}}
 </style></head>
 <body><header><h1>每日要闻</h1><time datetime="2026-12-16">2026年12月16日　星期三<br>农历冬月初八</time></header>
@@ -32,26 +32,20 @@ p{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 <main><section><h2>本地要闻</h2>
 <button class="item" aria-haspopup="dialog"><i>1</i><span>长春大冬会开幕倒计时30天，明年1月15日开幕</span></button><template>2027年1月15日至25日，长春和吉林两市将举办第33届世界大学生冬季运动会。12月16日，长春大冬会距开幕还有30天。除了赛场筹备，市民在校园和文化场馆也能感受到比赛临近。武大靖在吉林大学开滑冰公开课，讲技术动作和赛事文化；东北师范大学合唱团在城市地标快闪，市群众艺术馆还举办了民乐专场。</template>
 <button class="item" aria-haspopup="dialog"><i>2</i><span>演出预告｜吉林省音乐厅跨年两场，《梁祝》《蓝色多瑙河》上演</span></button><template>吉林交响乐团将在12月31日、明年1月1日于吉林省音乐厅献上两场新年音乐会。金野执棒，钢琴家谭小棠、小提琴家刘霄受邀演出。上半场从《保卫黄河》到《梁祝》，下半场转向维也纳舞曲，包括《春之声圆舞曲》和《蓝色多瑙河》。12月3日已有开票公告，余票以售票平台为准。</template>
-<button class="item" aria-haspopup="dialog"><i>3</i><span>吉林市推出350万元汽车消费券，购车和申报截止日不同</span></button><template>吉林市本轮购车补贴面向在城区符合条件的车企购买5万元及以上非营运新车的个人，不含二手车。购车发票须在12月14日至31日开具。云闪付申报窗口最晚开放到2027年1月15日22时，资金用完会提前关闭。活动总额350万元，申报前可先核对商家资格和剩余额度。</template>
+<button class="item" aria-haspopup="dialog"><i>3</i><span>吉林市推出350万元汽车消费券，购车和申报截止日不同</span></button><template>吉林市本轮购车补贴面向在城区符合条件的车企购买5万元及以上非营运新车的个人，不含二手车。购车发票须在12月14日至31日开具。云闪付申报窗口最晚开放到2027年1月15日22时，资金用完会提前关闭。活动总额350万元，申报前可先核对商家资格和剩余额度。
+
+还有两个时间点容易混淆。车辆登记证书和行驶证的日期须为发票开具当天或之后。补贴按公告安排于2027年6月底前发到申报人填写的银行卡，填报时需要写明开户支行。</template>
 <button class="item" aria-haspopup="dialog"><i>4</i><span>吉林市江滨公园冰雪嘉年华计划雪假开园，最长滑道超200米</span></button><template>吉林高新区江滨公园正在造雪，计划在吉林市义务教育阶段第三批雪假期间开放冰雪嘉年华。园区规划了10条雪圈滑道，最长超过200米，还有雪洞穿越、集体滑降和雪地摩托等项目。寒假期间计划增设夜场，具体开园日期和场次尚待公布。</template>
-<button class="item" aria-haspopup="dialog"><i>5</i><span>长春历史文化博物馆免费展出近百幅刀画，展至明年1月25日</span></button><template>12月15日，敦化民间刀画展在长春历史文化博物馆开幕，免费向公众开放，展期一直延续到2027年1月25日。近百幅作品用刀锋代替画笔，既有长白山雪景、松花江雾凇，也有农家冬日生活和秋收场景。带孩子看展时，可以一起找找画家怎样用刀刮出雪和树枝的层次。</template>
+<button class="item" aria-haspopup="dialog"><i>5</i><span>长春历史文化博物馆免费展出近百幅刀画，展至明年1月25日</span></button><template>12月15日，敦化民间刀画展在长春历史文化博物馆开幕，免费向公众开放，展期一直延续到2027年1月25日。近百幅作品用刀锋代替画笔，既有长白山雪景、松花江雾凇，也有农家冬日生活和秋收场景。带孩子看展时，可以一起找找画家怎样用刀刮出雪和树枝的层次。
+
+展品中，《长白天池》《长白冬韵》和《松花江畔》以雪山、林海和雾凇为主角。想看东北乡村生活，还可以留意《冬雪人家》《乡情》和《大丰收》，看看同样的刀画技法如何表现庭院和秋收。</template>
 <button class="item" aria-haspopup="dialog"><i>6</i><span>舒兰两处公益冰场免费开放，市双滑协会将开展公益教学</span></button><template>舒兰市两处公益冰场从12月9日起免费向市民开放。一处是细鳞河大桥至连馨桥之间的细鳞河冰上运动场，另一处在市业余体校。全国速滑冠军朱珈瑶曾到场示范动作。市双滑协会表示，今后会在冰场开展公益教学和全民健身活动，具体上课时间还没有公布。</template>
-</section>
-<section><h2>其他要闻</h2>
-<button class="item" aria-haspopup="dialog"><i>1</i><span>孩子错过疫苗接种时间，之前的针要重打吗？</span></button><template>孩子因为生病或外出错过接种时间，家长最担心的是前几针是否还算数。中国疾控中心解释，国家免疫规划疫苗一般只需补齐漏掉的剂次，不必从第一针重打。推荐完成年龄也不等于最后期限。不同疫苗有各自的年龄和间隔要求，可带接种记录到接种门诊确认补种安排。</template>
-<button class="item" aria-haspopup="dialog"><i>2</i><span>高尔夫、马术等项目可能无缘2032年奥运会</span></button><template>国际奥委会执委会12月15日公布布里斯班奥运会项目评估进展。三人篮球、射箭和竞技体操等38个分项进入首批建议名单，另有9个分项需要进一步评估，包括高尔夫、曲棍球和现代五项等。对这些项目的运动员来说，是否能参加2032年奥运会尚无最终结论。</template>
-<button class="item" aria-haspopup="dialog"><i>3</i><span>甘肃会宁震区开始搭建安置板房</span></button><template>甘肃会宁发生5.8级地震后，震中附近的柳家岔村迎来降雪。记者15日走访时看到，受灾村民已经住进安置帐篷，一家人围着炉子吃上热饺子，帐篷里还备有生活物资。一位70岁的村民说，震后几小时他们一家就住进了能取暖的帐篷。</template>
-<button class="item" aria-haspopup="dialog"><i>4</i><span>俄乌在白俄罗斯启动迄今最大规模换俘行动</span></button><template>俄罗斯和乌克兰12月15日在白俄罗斯戈梅利州启动为期两天的换俘行动。俄方通报，首日双方各移交500名被俘军人，乌方也确认首批500人已返回。双方此前已在白俄罗斯境内进行过约80次交换，本轮最终人数要等行动结束后再公布。</template>
-<button class="item" aria-haspopup="dialog"><i>5</i><span>中国队时隔三年再夺跆拳道团体世界杯冠军</span></button><template>12月15日，无锡举行的跆拳道团体世界杯混合团体决赛上，中国队派出四名“05后”迎战伊朗队。首局中国队以16比13拿下，第二局从大比分落后追到只差一分，仍以22比23惜败。决胜局中国队以20比14锁定胜利，时隔三年再次夺冠。</template>
-<button class="item" aria-haspopup="dialog"><i>6</i><span>尼日利亚拉沙热疫情累计致283人死亡</span></button><template>尼日利亚疾控中心12月15日公布的报告显示，截至11月29日，该国今年累计确诊拉沙热1266例，其中283人死亡。约87%的确诊病例集中在翁多、包奇等五个州。报告统计的病死率为22.4%，去年同期为18.1%。这些数字是年内累计数据。</template>
-<button class="item" aria-haspopup="dialog"><i>7</i><span>充电宝乘机新规征求意见，拟扩大3C核验范围</span></button><template>民航局公布了旅客携带充电宝乘机的征求意见稿。按草案，境内购买的充电宝在国内出发的国际航班上也要核验3C认证，后续还涉及新的强制性国家标准。对已经买了旧款充电宝的旅客，眼下最重要的区别是，这次公布的是征求意见稿，不能据此认定旧款已经一律禁带。</template>
-<button class="item" aria-haspopup="dialog"><i>8</i><span>年度回顾｜杜普兰蒂斯以6米31刷新撑竿跳世界纪录</span></button><template>央视体育在12月16日播出的年度国际体坛候选事件回顾中，重温了杜普兰蒂斯越过6米31横杆的一跳。这是他第15次改写男子撑竿跳高世界纪录。报道把这一成绩列入年度候选，12月16日是回顾节目的播出日期，纪录并非当天创造。</template>
-<button class="item" aria-haspopup="dialog"><i>9</i><span>菲律宾中部发现130只死亡海龟</span></button><template>菲律宾中部朗布隆省自11月下旬以来陆续发现死亡海龟，到当地媒体12月15日报道时已达130只，其中包括玳瑁和绿海龟。有的海龟被发现时外壳破裂，有的漂浮在近海水域。当地环境部门正在追查原因，暂时还无法确定这些死亡是否由同一因素造成。</template>
-<button class="item" aria-haspopup="dialog"><i>10</i><span>哥伦比亚宣布与古巴、尼加拉瓜断交</span></button><template>哥伦比亚总统12月14日晚发表电视讲话，宣布与古巴和尼加拉瓜断绝外交关系，并要求两国驻哥外交人员在正式通知送达后24小时内离境。哥方指责两国政府为涉嫌腐败和犯罪的人员提供庇护。今年早些时候，哥伦比亚已宣布将关闭驻这两个国家的大使馆。</template>
 </section>
 <section><h2>NBA</h2>
 <button class="item" aria-haspopup="dialog"><i>1</i><span>库里轰下40分、命中8记三分，勇士客场惜败灰熊</span></button><template>北京时间12月15日，勇士在孟菲斯以129比135负于灰熊。库里一人拿下40分，占全队得分的三成以上。其中24分来自三分线外，另外16分来自两分球和罚球。勇士客场拿到129分仍没能赢球，双方最终只差两个三分球的分数。</template>
-<button class="item" aria-haspopup="dialog"><i>2</i><span>勇士若追戴维斯，追梦和巴特勒谁更可能进入交易方案？</span></button><template>据湾区记者 Tim Kawakami 报道，勇士现阶段倾向于留下吉米·巴特勒。如果球队决定追逐安东尼·戴维斯，德雷蒙德·格林可能是更容易被放进方案的大牌球员。这是记者对潜在筹码的判断，尚无消息证实勇士已经提出这份报价。</template>
+<button class="item" aria-haspopup="dialog"><i>2</i><span>勇士若追戴维斯，追梦和巴特勒谁更可能进入交易方案？</span></button><template>据湾区记者 Tim Kawakami 报道，勇士现阶段倾向于留下吉米·巴特勒。如果球队决定追逐安东尼·戴维斯，德雷蒙德·格林可能是更容易被放进方案的大牌球员。这是记者对潜在筹码的判断，尚无消息证实勇士已经提出这份报价。
+
+另一条线索来自戴维斯的经纪人里奇·保罗。他在播客里说，已有超过两支球队对戴维斯感兴趣，但当时没有球队直接联系他。这番表态没有点名勇士，也无法据此确认双方已进入实质谈判。</template>
 <button class="item" aria-haspopup="dialog"><i>3</i><span>哈利伯顿打完好球却被库里抢了风头，赛后打电话“抗议”</span></button><template>哈利伯顿在训练后聊到，他和库里从奥运会期间就建立了友谊，平时常打电话。对阵热火打出满意表现后，他以为社交平台上终于该轮到自己了，打开一看却全是库里的消息。第二天他特意打电话向库里开了个玩笑，还说这位老对手看起来丝毫没有慢下来的迹象。</template>
 <button class="item" aria-haspopup="dialog"><i>4</i><span>布伦森当选美联社年度最佳男运动员，尼克斯结束53年冠军荒</span></button><template>布伦森带领尼克斯赢得自1973年以来的首个总冠军，随后获评美联社年度最佳男运动员。总决赛第四场是他这一年最具代表性的比赛之一。他拿下36分，纽约一度落后马刺29分，最后凭借阿奴诺比在终场前1.2秒的补篮，以107比106完成逆转。</template>
 <button class="item" aria-haspopup="dialog"><i>5</i><span>骑士开局10胜15负，记者称球队仍想围绕米切尔建队</span></button><template>据虎扑转引记者 Shams Charania 的消息，骑士仍希望以多诺万·米切尔为建队核心。报道发布时，克利夫兰以10胜15负排在东部第九。上一场输给勇士，米切尔得到38分、4个篮板和4次助攻，得分比他本赛季场均的25.6分高出12.4分。</template>
@@ -62,6 +56,20 @@ p{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 <button class="item" aria-haspopup="dialog"><i>3</i><span>Lynn Vision 解散后传出新东家，国际阵容尚未官宣</span></button><template>中国战队 Lynn Vision 在新加坡 Major 出局后，原负责人宣布解散队伍。Dust2.us 援引业内人士消息称，国内赛事组织者 Yu Qilin可能已接手，队伍暂用 LVT 名称，后续或改组为国际阵容。报道没有给出正式参赛名单，收购条件和阵容仍待确认。</template>
 <button class="item" aria-haspopup="dialog"><i>4</i><span>12月13日回顾｜黑豹3比1击败 NAVI，molodoy 拿下 Major MVP</span></button><template>新加坡 Major 决赛采用五局三胜制，FURIA 用四张地图就结束了比赛，以3比1战胜 NAVI。黑豹狙击手 molodoy 在决赛当天交出1.52的评分，并获评本届赛事最有价值选手。这个评分对应的是决赛当天的表现，与整届赛事的平均评分分开统计。</template>
 <button class="item" aria-haspopup="dialog"><i>5</i><span>12月11日回顾｜绿龙与黑豹打满三图，Dust2 加时分胜负</span></button><template>新加坡 Major 四分之一决赛，donk 所在的 Spirit 与 FURIA 打满三张地图。绿龙在 Ancient 以13比10拿下一图，却在 Dust2 的加时较量中以14比16惜败。决胜图 Mirage 上，黑豹以13比8胜出，总比分2比1淘汰绿龙，晋级四强。</template>
+</section>
+<section><h2>其他要闻</h2>
+<button class="item" aria-haspopup="dialog"><i>1</i><span>孩子错过疫苗接种时间，之前的针要重打吗？</span></button><template>孩子因为生病或外出错过接种时间，家长最担心的是前几针是否还算数。中国疾控中心解释，国家免疫规划疫苗一般只需补齐漏掉的剂次，不必从第一针重打。推荐完成年龄也不等于最后期限。不同疫苗有各自的年龄和间隔要求，可带接种记录到接种门诊确认补种安排。</template>
+<button class="item" aria-haspopup="dialog"><i>2</i><span>高尔夫、马术等项目可能无缘2032年奥运会</span></button><template>国际奥委会执委会12月15日公布布里斯班奥运会项目评估进展。三人篮球、射箭和竞技体操等38个分项进入首批建议名单，另有9个分项需要进一步评估，包括高尔夫、曲棍球和现代五项等。对这些项目的运动员来说，是否能参加2032年奥运会尚无最终结论。</template>
+<button class="item" aria-haspopup="dialog"><i>3</i><span>甘肃会宁震区开始搭建安置板房</span></button><template>甘肃会宁发生5.8级地震后，震中附近的柳家岔村迎来降雪。记者15日走访时看到，受灾村民已经住进安置帐篷，一家人围着炉子吃上热饺子，帐篷里还备有生活物资。一位70岁的村民说，震后几小时他们一家就住进了能取暖的帐篷。</template>
+<button class="item" aria-haspopup="dialog"><i>4</i><span>俄乌在白俄罗斯启动迄今最大规模换俘行动</span></button><template>俄罗斯和乌克兰12月15日在白俄罗斯戈梅利州启动为期两天的换俘行动。俄方通报，首日双方各移交500名被俘军人，乌方也确认首批500人已返回。双方此前已在白俄罗斯境内进行过约80次交换，本轮最终人数要等行动结束后再公布。</template>
+<button class="item" aria-haspopup="dialog"><i>5</i><span>中国队时隔三年再夺跆拳道团体世界杯冠军</span></button><template>12月15日，无锡举行的跆拳道团体世界杯混合团体决赛上，中国队派出四名“05后”迎战伊朗队。首局中国队以16比13拿下，第二局从大比分落后追到只差一分，仍以22比23惜败。决胜局中国队以20比14锁定胜利，时隔三年再次夺冠。
+
+这项比赛每队由两名男选手和两名女选手接力出战，采用三局两胜制。中国队在四分之一决赛以2比0击败秘鲁，半决赛先丢一局，随后连扳两局逆转俄罗斯。决赛第二局一度以2比11落后，四名年轻选手把差距追到一分，最终在决胜局拿下冠军。</template>
+<button class="item" aria-haspopup="dialog"><i>6</i><span>尼日利亚拉沙热疫情累计致283人死亡</span></button><template>尼日利亚疾控中心12月15日公布的报告显示，截至11月29日，该国今年累计确诊拉沙热1266例，其中283人死亡。约87%的确诊病例集中在翁多、包奇等五个州。报告统计的病死率为22.4%，去年同期为18.1%。这些数字是年内累计数据。</template>
+<button class="item" aria-haspopup="dialog"><i>7</i><span>充电宝乘机新规征求意见，拟扩大3C核验范围</span></button><template>民航局公布了旅客携带充电宝乘机的征求意见稿。按草案，境内购买的充电宝在国内出发的国际航班上也要核验3C认证，后续还涉及新的强制性国家标准。对已经买了旧款充电宝的旅客，眼下最重要的区别是，这次公布的是征求意见稿，不能据此认定旧款已经一律禁带。</template>
+<button class="item" aria-haspopup="dialog"><i>8</i><span>年度回顾｜杜普兰蒂斯以6米31刷新撑竿跳世界纪录</span></button><template>央视体育在12月16日播出的年度国际体坛候选事件回顾中，重温了杜普兰蒂斯越过6米31横杆的一跳。这是他第15次改写男子撑竿跳高世界纪录。报道把这一成绩列入年度候选，12月16日是回顾节目的播出日期，纪录并非当天创造。</template>
+<button class="item" aria-haspopup="dialog"><i>9</i><span>菲律宾中部发现130只死亡海龟</span></button><template>菲律宾中部朗布隆省自11月下旬以来陆续发现死亡海龟，到当地媒体12月15日报道时已达130只，其中包括玳瑁和绿海龟。有的海龟被发现时外壳破裂，有的漂浮在近海水域。当地环境部门正在追查原因，暂时还无法确定这些死亡是否由同一因素造成。</template>
+<button class="item" aria-haspopup="dialog"><i>10</i><span>哥伦比亚宣布与古巴、尼加拉瓜断交</span></button><template>哥伦比亚总统12月14日晚发表电视讲话，宣布与古巴和尼加拉瓜断绝外交关系，并要求两国驻哥外交人员在正式通知送达后24小时内离境。哥方指责两国政府为涉嫌腐败和犯罪的人员提供庇护。今年早些时候，哥伦比亚已宣布将关闭驻这两个国家的大使馆。</template>
 </section></main>
 <dialog aria-labelledby="headline" aria-describedby="story"><div class="box"><h3 id="headline"></h3><p id="story"></p></div></dialog>
 <script>
